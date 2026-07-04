@@ -78,8 +78,12 @@ class CardPaymentRequest(BaseModel):
         if not match:
             raise ValueError("Expiry must be in MM/YY format (e.g. 09/27).")
         month, year = int(match.group(1)), int(match.group(2))
-        now = datetime.now()
-        exp_year = 2000 + year
+        now = datetime.now(timezone.utc)
+        # Sliding-window century: 00–49 → 2000–2049, 50–99 → 1950–1999
+        current_century = (now.year // 100) * 100
+        exp_year = current_century + year
+        if exp_year > now.year + 50:
+            exp_year -= 100
         if (exp_year, month) < (now.year, now.month):
             raise ValueError("Card has expired.")
         return v
