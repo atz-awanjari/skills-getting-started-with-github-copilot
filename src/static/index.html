@@ -3,46 +3,216 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mergington High School Activities</title>
+    <title>FinBank – BFSI Banking Platform</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header>
-      <h1>Mergington High School</h1>
-      <h2>Extracurricular Activities</h2>
+      <div class="header-inner">
+        <div class="logo">🏦 FinBank</div>
+        <h1>BFSI Banking Platform</h1>
+        <p class="tagline">UPI · Debit Card · Credit Card · Net Banking · KYC</p>
+      </div>
     </header>
 
     <main>
-      <section id="activities-container">
-        <h3>Available Activities</h3>
-        <div id="activities-list">
-          <!-- Activities will be loaded here -->
-          <p>Loading activities...</p>
-        </div>
+      <!-- Nav tabs -->
+      <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="accounts">Accounts</button>
+        <button class="tab-btn" data-tab="kyc">KYC Verification</button>
+        <button class="tab-btn" data-tab="upi">UPI Transfer</button>
+        <button class="tab-btn" data-tab="debit">Debit Card</button>
+        <button class="tab-btn" data-tab="credit">Credit Card</button>
+        <button class="tab-btn" data-tab="netbanking">Net Banking</button>
+        <button class="tab-btn" data-tab="transactions">Transactions</button>
+        <button class="tab-btn" data-tab="open-account">Open Account</button>
+      </nav>
+
+      <!-- ── Accounts Tab ── -->
+      <section id="tab-accounts" class="tab-panel active">
+        <h3>📋 Account Overview</h3>
+        <div id="accounts-list"><p class="muted">Loading accounts…</p></div>
       </section>
 
-      <section id="signup-container">
-        <h3>Sign Up for an Activity</h3>
-        <form id="signup-form">
+      <!-- ── KYC Tab ── -->
+      <section id="tab-kyc" class="tab-panel">
+        <h3>✅ KYC Verification</h3>
+        <form id="kyc-form">
           <div class="form-group">
-            <label for="email">Student Email:</label>
-            <input type="email" id="email" required placeholder="your-email@mergington.edu" />
+            <label for="kyc-account-id">Account ID</label>
+            <select id="kyc-account-id" required></select>
           </div>
           <div class="form-group">
-            <label for="activity">Select Activity:</label>
-            <select id="activity" required>
-              <option value="">-- Select an activity --</option>
-              <!-- Activity options will be loaded here -->
+            <label for="kyc-pan">PAN Number (10 characters)</label>
+            <input type="text" id="kyc-pan" maxlength="10" placeholder="ABCDE1234F" required />
+          </div>
+          <div class="form-group">
+            <label for="kyc-aadhaar">Aadhaar Number (12 digits)</label>
+            <input type="text" id="kyc-aadhaar" maxlength="12" placeholder="123456789012" required />
+          </div>
+          <div class="form-group">
+            <label for="kyc-address">Residential Address</label>
+            <textarea id="kyc-address" rows="3" placeholder="Full address…" required></textarea>
+          </div>
+          <button type="submit">Submit KYC</button>
+        </form>
+        <div id="kyc-message" class="hidden"></div>
+      </section>
+
+      <!-- ── UPI Tab ── -->
+      <section id="tab-upi" class="tab-panel">
+        <h3>📲 UPI Transfer</h3>
+        <form id="upi-form">
+          <div class="form-group">
+            <label for="upi-from-account">From Account</label>
+            <select id="upi-from-account" required></select>
+          </div>
+          <div class="form-group">
+            <label for="upi-to-id">Recipient UPI ID</label>
+            <input type="text" id="upi-to-id" placeholder="name@finbank" required />
+          </div>
+          <div class="form-group">
+            <label for="upi-amount">Amount (₹)</label>
+            <input type="number" id="upi-amount" min="1" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="upi-remarks">Remarks</label>
+            <input type="text" id="upi-remarks" placeholder="Optional note" />
+          </div>
+          <button type="submit">Send via UPI</button>
+        </form>
+        <div id="upi-message" class="hidden"></div>
+      </section>
+
+      <!-- ── Debit Card Tab ── -->
+      <section id="tab-debit" class="tab-panel">
+        <h3>💳 Debit Card Transaction</h3>
+        <form id="debit-form">
+          <div class="form-group">
+            <label for="debit-account">Account</label>
+            <select id="debit-account" required></select>
+          </div>
+          <div class="form-group">
+            <label for="debit-merchant">Merchant Name</label>
+            <input type="text" id="debit-merchant" placeholder="Amazon, Swiggy, etc." required />
+          </div>
+          <div class="form-group">
+            <label for="debit-amount">Amount (₹)</label>
+            <input type="number" id="debit-amount" min="1" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="debit-desc">Description</label>
+            <input type="text" id="debit-desc" placeholder="Purchase details" />
+          </div>
+          <button type="submit">Make Payment</button>
+        </form>
+        <div id="debit-message" class="hidden"></div>
+      </section>
+
+      <!-- ── Credit Card Tab ── -->
+      <section id="tab-credit" class="tab-panel">
+        <h3>💳 Credit Card Transaction</h3>
+        <form id="credit-form">
+          <div class="form-group">
+            <label for="credit-account">Account</label>
+            <select id="credit-account" required></select>
+          </div>
+          <div class="form-group">
+            <label for="credit-merchant">Merchant Name</label>
+            <input type="text" id="credit-merchant" placeholder="Flipkart, Zomato, etc." required />
+          </div>
+          <div class="form-group">
+            <label for="credit-amount">Amount (₹)</label>
+            <input type="number" id="credit-amount" min="1" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="credit-desc">Description</label>
+            <input type="text" id="credit-desc" placeholder="Purchase details" />
+          </div>
+          <button type="submit">Charge Credit Card</button>
+        </form>
+        <div id="credit-message" class="hidden"></div>
+      </section>
+
+      <!-- ── Net Banking Tab ── -->
+      <section id="tab-netbanking" class="tab-panel">
+        <h3>🏦 Net Banking Transfer</h3>
+        <form id="netbanking-form">
+          <div class="form-group">
+            <label for="nb-from-account">From Account</label>
+            <select id="nb-from-account" required></select>
+          </div>
+          <div class="form-group">
+            <label for="nb-to-account">To Account ID</label>
+            <input type="text" id="nb-to-account" placeholder="ACC002" required />
+          </div>
+          <div class="form-group">
+            <label for="nb-amount">Amount (₹)</label>
+            <input type="number" id="nb-amount" min="1" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="nb-mode">Transfer Mode</label>
+            <select id="nb-mode" required>
+              <option value="NEFT">NEFT</option>
+              <option value="RTGS">RTGS</option>
+              <option value="IMPS">IMPS</option>
             </select>
           </div>
-          <button type="submit">Sign Up</button>
+          <div class="form-group">
+            <label for="nb-remarks">Remarks</label>
+            <input type="text" id="nb-remarks" placeholder="Optional note" />
+          </div>
+          <button type="submit">Transfer Funds</button>
         </form>
-        <div id="message" class="hidden"></div>
+        <div id="netbanking-message" class="hidden"></div>
+      </section>
+
+      <!-- ── Transactions Tab ── -->
+      <section id="tab-transactions" class="tab-panel">
+        <h3>📜 Transaction History</h3>
+        <div class="form-group" style="max-width:300px;margin-bottom:16px;">
+          <label for="txn-account-select">Select Account</label>
+          <select id="txn-account-select"></select>
+        </div>
+        <button id="load-txns-btn">Load Transactions</button>
+        <div id="txn-list" class="txn-list"></div>
+      </section>
+
+      <!-- ── Open Account Tab ── -->
+      <section id="tab-open-account" class="tab-panel">
+        <h3>🆕 Open New Bank Account</h3>
+        <form id="open-account-form">
+          <div class="form-group">
+            <label for="oa-name">Full Name</label>
+            <input type="text" id="oa-name" placeholder="Full legal name" required />
+          </div>
+          <div class="form-group">
+            <label for="oa-email">Email Address</label>
+            <input type="email" id="oa-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="oa-phone">Mobile Number</label>
+            <input type="tel" id="oa-phone" placeholder="10-digit mobile" required />
+          </div>
+          <div class="form-group">
+            <label for="oa-type">Account Type</label>
+            <select id="oa-type" required>
+              <option value="Savings">Savings</option>
+              <option value="Current">Current</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="oa-deposit">Initial Deposit (₹)</label>
+            <input type="number" id="oa-deposit" min="0" step="0.01" value="0" />
+          </div>
+          <button type="submit">Open Account</button>
+        </form>
+        <div id="oa-message" class="hidden"></div>
       </section>
     </main>
 
     <footer>
-      <p>&copy; 2023 Mergington High School</p>
+      <p>&copy; 2025 FinBank &bull; BFSI Banking Platform &bull; Secured by 256-bit encryption</p>
     </footer>
 
     <script src="app.js"></script>
